@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro Médico Vida Integral</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">✚</span><div><strong>Vida Integral</strong><small>Centro Médico · Sistema administrativo</small></div></div>
+    <span class="tag">PROTOTIPO ACADÉMICO</span>
+  </header>
+
+  <main class="layout">
+    <section class="welcome">
+      <div><p class="eyebrow">GESTIÓN ADMINISTRATIVA</p><h1>Agenda médica</h1><p>Registra pacientes, programa citas y consulta los indicadores del centro médico.</p></div>
+      <div class="welcome-mark">✚</div>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>Total de citas</span><strong id="total">0</strong></article>
+      <article class="stat"><span>Inasistencias</span><strong id="inasistencias">0</strong></article>
+      <article class="stat"><span>Confirmadas</span><strong id="confirmadas">0</strong></article>
+      <article class="stat"><span>Programadas</span><strong id="programadas">0</strong></article>
+    </section>
+
+    <section class="columns">
+      <div class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">MÓDULO 01</p><h2>Registrar paciente</h2></div><span class="circle">1</span></div>
+        <form id="patientForm">
+          <label>Nombre completo<input id="nombre" required placeholder="Ej. Ana Pérez"></label>
+          <label>Documento de identidad<input id="documento" required placeholder="Número de documento"></label>
+          <label>Teléfono <span class="optional">(opcional)</span><input id="telefono" placeholder="Número de contacto"></label>
+          <button class="button secondary" type="submit">Guardar paciente</button>
+        </form>
+        <p class="hint">El documento es único: el sistema no permite registrar dos pacientes con el mismo número.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">MÓDULO 02</p><h2>Programar cita</h2></div><span class="circle">2</span></div>
+        <form id="appointmentForm">
+          <label>Paciente<select id="pacienteSelect" required><option value="">Primero registre un paciente</option></select></label>
+          <label>Profesional<select id="profesionalSelect" required><option value="">Cargando...</option></select></label>
+          <label>Sede<select id="sedeSelect" required><option value="">Seleccione sede</option></select></label>
+          <div class="two">
+            <label>Fecha<input id="fecha" type="date" required></label>
+            <label>Hora<input id="hora" type="time" required></label>
+          </div>
+          <button class="button" type="submit">Agendar cita</button>
+        </form>
+        <p class="hint">Se valida que el profesional no tenga otra cita en el mismo horario.</p>
+      </div>
+    </section>
+
+    <section class="panel appointments">
+      <div class="panel-heading"><div><p class="eyebrow">CONTROL ADMINISTRATIVO</p><h2>Citas registradas</h2></div><button id="refresh" type="button" onclick="refreshAll()">
+  ↻ Actualizar
+</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Paciente</th><th>Profesional</th><th>Fecha</th><th>Hora</th><th>Sede</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="appointmentsBody"><tr><td colspan="7" class="empty">Cargando citas...</td></tr></tbody></table></div>
+    </section>
+    <div id="message" class="message" role="status"></div>
+    <footer>Centro Médico Vida Integral · Datos ficticios para demostración académica</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
